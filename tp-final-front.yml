@@ -1,0 +1,9 @@
+
+
+apiVersion: app/v1
+kind: Service
+matadata:
+  name: service-front
+spec:
+  type: LoadBalancer
+  selector

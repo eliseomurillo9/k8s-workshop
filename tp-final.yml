@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tp-final
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-prod
+  namespace: tp-final
+spec:
+  replicas: 2
+  selector:
+    matchLabels: 
+      component: backend-prod
+  template:
+    metadata:
+      labels:
+        component: backend-prod
+    spec:
+      containers:
+      - name: backend-service
+        image: traefik/whoami
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-internal
+  namespace: tp-final
+spec:
+  selector:
+    component: backend-prod
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  
